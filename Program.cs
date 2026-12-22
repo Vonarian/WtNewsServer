@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+using WtNewsServer.Data;
 using WtNewsServer.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +12,17 @@ builder.Services.AddHttpClient<Scraper>(client =>
 });
 builder.Services.AddControllers();
 
+builder.Services.AddDbContext<NewsDbContext>(options =>
+    options.UseSqlite("Data Source=wtnews.db"));
+
+
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<NewsDbContext>();
+    db.Database.EnsureCreated();
+}
+
 app.MapControllers();
 app.Run();
