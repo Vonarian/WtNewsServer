@@ -1,6 +1,5 @@
 namespace WtNewsServer.Models;
 
-
 public record NewsItem(
     string Title,
     string Description,

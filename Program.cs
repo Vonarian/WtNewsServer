@@ -8,13 +8,8 @@ builder.Services.AddHttpClient<Scraper>(client =>
     client.DefaultRequestHeaders.UserAgent.ParseAdd("WtNewsServer/1.0");
     client.Timeout = TimeSpan.FromSeconds(15);
 });
+builder.Services.AddControllers();
 
 var app = builder.Build();
-
-app.MapGet("/", async (Scraper scraper, CancellationToken ct) =>
-{
-    var news = await scraper.ScrapeAsync(ct);
-    return Results.Ok(news);
-});
-
+app.MapControllers();
 app.Run();
