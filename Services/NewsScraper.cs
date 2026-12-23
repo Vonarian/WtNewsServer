@@ -3,7 +3,7 @@ using WtNewsServer.Models;
 
 namespace WtNewsServer.Services;
 
-public class Scraper(HttpClient httpClient)
+public class NewsScraper(HttpClient httpClient)
 {
     private const string NewsUrl = "https://warthunder.com/en/news";
     private const string RootUrl = "https://warthunder.com";
